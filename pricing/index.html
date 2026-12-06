@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing — Stargazer</title>
+  <meta name="description" content="Stargazer is free to run on your own machine. Hosted workspaces cost what the cloud charges for your compute and storage, plus 1%.">
+  <meta name="theme-color" content="#0a0c11">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* The landing page's tokens. */
+    :root {
+      --bg: #0a0c11;
+      --surface: #11141b;
+      --raised: #191d26;
+      --border: rgba(238, 240, 245, 0.08);
+      --border-strong: rgba(238, 240, 245, 0.14);
+      --heading: #eef0f5;
+      --text: #a3a9b8;
+      --text-dim: #7a8296;
+      --accent: #b9a0ec;
+      --accent-soft: rgba(185, 160, 236, 0.12);
+      --green: #9cd47f;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 400 16px/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    #sky, #sky-glow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    #sky { display: block; }
+    #sky-glow {
+      pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 50% 12%, rgba(167, 139, 250, 0.10), transparent 70%),
+        radial-gradient(45% 40% at 78% 82%, rgba(134, 199, 108, 0.06), transparent 70%);
+    }
+
+    .top, .page, footer {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font: 500 16px/1 var(--sans);
+      color: var(--heading);
+      text-decoration: none;
+    }
+    .brand img { width: auto; height: 32px; image-rendering: pixelated; }
+    .top nav { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+    .top nav a { color: var(--text); text-decoration: none; transition: color 150ms var(--ease); }
+    .top nav a:hover { color: var(--heading); }
+
+    .page { padding-top: 48px; padding-bottom: 64px; }
+
+    h1 {
+      font: 500 clamp(36px, 22px + 3vw, 56px)/1.06 var(--mono);
+      letter-spacing: -0.02em;
+      color: var(--heading);
+      margin: 0 0 24px;
+      max-width: 20ch;
+      text-wrap: balance;
+    }
+    .lede {
+      margin: 0 0 48px;
+      max-width: 36rem;
+      font-size: 18px;
+      line-height: 28px;
+    }
+
+    .plans { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 0 64px; }
+    .plan {
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .plan-featured {
+      border-color: var(--border-strong);
+      background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--surface);
+    }
+    .plan h2 { margin: 0 0 8px; font: 500 16px/24px var(--sans); color: var(--heading); }
+    .price { margin: 0 0 16px; font: 500 28px/32px var(--mono); letter-spacing: -0.01em; color: var(--heading); }
+    .plan p { margin: 0 0 24px; font-size: 15px; line-height: 24px; }
+    .plan ul { margin: 0 0 24px; padding: 0; list-style: none; font-size: 15px; line-height: 24px; }
+    .plan li { position: relative; padding-left: 24px; }
+    .plan li + li { margin-top: 8px; }
+    .plan li::before { content: "+"; position: absolute; left: 0; font-family: var(--mono); color: var(--green); }
+    .plan .terminal, .plan .btn { margin-top: auto; }
+    .plan .terminal + .btn { margin-top: 16px; }
+    .plan .btn { align-self: flex-start; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--raised);
+      color: var(--heading);
+      font: 500 15px/1 var(--sans);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease),
+                  color 150ms var(--ease), transform 120ms var(--ease);
+    }
+    .btn:hover { background: #222733; border-color: rgba(238, 240, 245, 0.2); }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--heading); border-color: var(--heading); color: #0e1016; }
+    .btn-primary:hover { background: #ffffff; border-color: #ffffff; }
+
+    .terminal {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 8px 8px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .terminal code {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font: 400 14px/20px var(--mono);
+      color: var(--heading);
+    }
+    .terminal code::before { content: "$ "; color: var(--green); }
+    .copy {
+      flex: none;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      background: transparent;
+      color: var(--text);
+    }
+    .copy:hover { background: var(--raised); color: var(--heading); }
+    .copy[data-done] { color: var(--green); }
+
+    .billing { max-width: 640px; }
+    .billing h2 { margin: 0 0 24px; font: 500 24px/32px var(--mono); letter-spacing: -0.01em; color: var(--heading); }
+    .billing dl { margin: 0; }
+    .billing dt { margin: 0 0 8px; font: 500 16px/24px var(--sans); color: var(--heading); }
+    .billing dd { margin: 0 0 24px; font-size: 15px; line-height: 24px; }
+    .billing dd:last-child { margin-bottom: 0; }
+
+    footer {
+      padding-top: 24px;
+      padding-bottom: 32px;
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+    footer p { margin: 0; }
+
+    @media (min-width: 832px) {
+      .top, .page, footer { padding-left: 32px; padding-right: 32px; }
+      .page { padding-top: 32px; padding-bottom: 96px; }
+      .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+      .plan { padding: 32px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sky-glow"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <header class="top">
+    <a class="brand" href="/"><img src="../assets/lily.png" alt="" width="959" height="816">Stargazer</a>
+    <nav aria-label="Site">
+      <a href="https://docs.stargazer.bio/">Docs</a>
+      <a href="https://github.com/StargazerBio/stargazer">GitHub</a>
+      <a href="/pricing/" aria-current="page">Pricing</a>
+      <a href="/login/">Log in</a>
+    </nav>
+  </header>
+  <main class="page">
+    <h1>Pay for what you run</h1>
+    <p class="lede">Stargazer is open source. Run it on your own machine for free, or have us host your workspace and pay for the compute and storage your work uses.</p>
+    <div class="plans">
+      <section class="plan" aria-labelledby="plan-local">
+        <h2 id="plan-local">On your machine</h2>
+        <p class="price">Free</p>
+        <p>Every task, workflow and notebook, with the agent in the terminal, running wherever you run Docker.</p>
+        <div class="terminal">
+          <code id="run-local">docker run -p 8080:8080 ghcr.io/stargazerbio/stargazer</code>
+          <button class="btn copy" type="button" data-copy="run-local">Copy</button>
+        </div>
+        <a class="btn" href="https://docs.stargazer.bio/">Read the docs</a>
+      </section>
+      <section class="plan plan-featured" aria-labelledby="plan-hosted">
+        <h2 id="plan-hosted">Hosted</h2>
+        <p class="price">Cloud cost + 1%</p>
+        <p>Your workspace runs on our cloud. You're billed what the cloud charges for the compute and storage your work uses, plus 1%.</p>
+        <ul>
+          <li>New accounts start with free compute</li>
+          <li>No subscription, seats or minimum</li>
+          <li>Invite-only while in alpha</li>
+        </ul>
+        <a class="btn btn-primary" href="/#request-access">Request access</a>
+      </section>
+    </div>
+    <section class="billing" aria-labelledby="billing-title">
+      <h2 id="billing-title">How billing works</h2>
+      <dl>
+        <dt>What counts as compute?</dt>
+        <dd>Your tasks and workflows while they run, and your notebook while it's open.</dd>
+        <dt>When does an idle notebook stop?</dt>
+        <dd>30 minutes after its last connection closes, unless you set a different time in your workspace's Settings.</dd>
+        <dt>What counts as storage?</dt>
+        <dd>The files you upload and the results your work produces, for as long as you keep them.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <p>Stargazer is alpha software. Don't upload sensitive data, such as identifiable patient data.</p>
+  </footer>
+  <script src="../assets/sky.js"></script>
+  <script>
+    for (const button of document.querySelectorAll("[data-copy]")) {
+      button.addEventListener("click", async () => {
+        const text = document.getElementById(button.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          return;
+        }
+        button.textContent = "Copied";
+        button.dataset.done = "";
+        setTimeout(() => {
+          button.textContent = "Copy";
+          delete button.dataset.done;
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
