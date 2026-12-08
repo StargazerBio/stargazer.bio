@@ -125,9 +125,22 @@
     .plan li { position: relative; padding-left: 24px; }
     .plan li + li { margin-top: 8px; }
     .plan li::before { content: "+"; position: absolute; left: 0; font-family: var(--mono); color: var(--green); }
-    .plan .terminal, .plan .btn { margin-top: auto; }
-    .plan .terminal + .btn { margin-top: 16px; }
-    .plan .btn { align-self: flex-start; }
+    .plan .sub { margin: 0 0 8px; font-size: 14px; line-height: 20px; color: var(--text-dim); }
+    .plan .btn { margin-top: auto; align-self: flex-start; }
+
+    .local {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      margin: 0 0 64px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .local h2 { margin: 0 0 8px; font: 500 16px/24px var(--sans); color: var(--heading); }
+    .local p { margin: 0; font-size: 15px; line-height: 24px; }
+    .local-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 
     .btn {
       display: inline-flex;
@@ -200,6 +213,7 @@
       .page { padding-top: 32px; padding-bottom: 96px; }
       .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
       .plan { padding: 32px; }
+      .local { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; padding: 32px; align-items: center; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -221,38 +235,59 @@
   </header>
   <main class="page">
     <h1>Pay for what you run</h1>
-    <p class="lede">Stargazer is open source. Run it on your own machine for free, or have us host your workspace and pay for the compute and storage your work uses.</p>
+    <p class="lede">Start free on our cloud, and pay as you go when you need more. Stargazer is open source, so running it on your own machine is always free.</p>
     <div class="plans">
-      <section class="plan" aria-labelledby="plan-local">
-        <h2 id="plan-local">On your machine</h2>
+      <section class="plan plan-featured" aria-labelledby="plan-free">
+        <h2 id="plan-free">Free</h2>
         <p class="price">Free</p>
-        <p>Every task, workflow and notebook, with the agent in the terminal, running wherever you run Docker.</p>
+        <p>Your own workspace on our cloud, with everything Stargazer does.</p>
+        <p class="sub">Running at once, up to:</p>
+        <ul>
+          <li>4 vCPUs</li>
+          <li>16 GiB of memory</li>
+          <li>1 NVIDIA T4 GPU</li>
+          <li>2 workflow runs and 8 tasks</li>
+        </ul>
+        <p>Your open notebooks count toward the same CPU, memory and GPU. Work past the limits waits its turn.</p>
+        <a class="btn btn-primary" href="/#request-access">Request access</a>
+      </section>
+      <section class="plan" aria-labelledby="plan-unlimited">
+        <h2 id="plan-unlimited">Unlimited</h2>
+        <p class="price">Cloud cost + 1%</p>
+        <p>No limits on what runs at once. You're billed what the cloud charges for the compute and storage your work uses, plus 1%.</p>
+        <ul>
+          <li>Any amount of CPU, memory and GPU</li>
+          <li>No subscription, seats or minimum</li>
+        </ul>
+        <a class="btn" href="mailto:pryce@stargazer.bio?subject=Stargazer%20Unlimited">Get in touch</a>
+      </section>
+    </div>
+    <section class="local" aria-labelledby="local-title">
+      <div>
+        <h2 id="local-title">On your own machine</h2>
+        <p>Free and open source. Every task, workflow and notebook, with the agent in the terminal, wherever you run Docker.</p>
+      </div>
+      <div>
         <div class="terminal">
           <code id="run-local">docker run -p 8080:8080 ghcr.io/stargazerbio/stargazer</code>
           <button class="btn copy" type="button" data-copy="run-local">Copy</button>
         </div>
-        <a class="btn" href="https://docs.stargazer.bio/">Read the docs</a>
-      </section>
-      <section class="plan plan-featured" aria-labelledby="plan-hosted">
-        <h2 id="plan-hosted">Hosted</h2>
-        <p class="price">Cloud cost + 1%</p>
-        <p>Your workspace runs on our cloud. You're billed what the cloud charges for the compute and storage your work uses, plus 1%.</p>
-        <ul>
-          <li>New accounts start with free compute</li>
-          <li>No subscription, seats or minimum</li>
-          <li>Invite-only while in alpha</li>
-        </ul>
-        <a class="btn btn-primary" href="/#request-access">Request access</a>
-      </section>
-    </div>
+        <div class="local-actions">
+          <a class="btn" href="https://docs.stargazer.bio/">Read the docs</a>
+          <a class="btn" href="https://github.com/StargazerBio/stargazer">View on GitHub</a>
+        </div>
+      </div>
+    </section>
     <section class="billing" aria-labelledby="billing-title">
-      <h2 id="billing-title">How billing works</h2>
+      <h2 id="billing-title">Questions</h2>
       <dl>
-        <dt>What counts as compute?</dt>
-        <dd>Your tasks and workflows while they run, and your notebook while it's open.</dd>
+        <dt>What happens at the free tier's limits?</dt>
+        <dd>Nothing is cut off. Work past them waits in line and starts as soon as earlier work finishes.</dd>
+        <dt>What counts as compute on Unlimited?</dt>
+        <dd>Your tasks and workflows while they run, and your notebooks while they're open.</dd>
         <dt>When does an idle notebook stop?</dt>
         <dd>30 minutes after its last connection closes, unless you set a different time in your workspace's Settings.</dd>
-        <dt>What counts as storage?</dt>
+        <dt>What counts as storage on Unlimited?</dt>
         <dd>The files you upload and the results your work produces, for as long as you keep them.</dd>
       </dl>
     </section>
