@@ -248,7 +248,7 @@
           <li>1 NVIDIA T4 GPU, when available</li>
           <li>2 workflow runs and 8 tasks</li>
         </ul>
-        <p>Your open notebooks count toward the same CPU, memory and GPU. Work past the limits waits its turn.</p>
+        <p>Runs and tasks past the limits wait their turn. Your open notebooks have the same CPU, memory and GPU limits, counted separately.</p>
         <a class="btn btn-primary" href="/#request-access">Request access</a>
       </section>
       <section class="plan" aria-labelledby="plan-unlimited">
@@ -282,7 +282,7 @@
       <h2 id="billing-title">Questions</h2>
       <dl>
         <dt>What happens at the free tier's limits?</dt>
-        <dd>Nothing is cut off. Work past them waits in line and starts as soon as earlier work finishes.</dd>
+        <dd>Nothing already running is cut off. Runs and tasks past the limits wait in line and start as earlier work finishes; a single task that asks for more than the limits fails. A notebook that would take your open notebooks past the limits doesn't open: stop another one, or ask for less CPU, memory or GPU, and try again.</dd>
         <dt>What counts as compute on Unlimited?</dt>
         <dd>Your tasks and workflows while they run, and your notebooks while they're open.</dd>
         <dt>When does an idle notebook stop?</dt>

@@ -56,6 +56,8 @@
         canvas.style.height = h + "px";
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         build();
+        // Sizing the canvas clears it, and with reduced motion no loop repaints it.
+        if (REDUCED) frame(0);
     }
 
     function frame(t) {
@@ -126,7 +128,7 @@
             }
         }
 
-        raf = requestAnimationFrame(frame);
+        raf = REDUCED ? null : requestAnimationFrame(frame);
     }
 
     function start() { if (!raf) raf = requestAnimationFrame(frame); }
@@ -134,6 +136,7 @@
 
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", function (e) {
+        if (REDUCED) return;
         pointer.tx = e.clientX;
         pointer.ty = e.clientY;
         if (!pointer.active) { pointer.x = e.clientX; pointer.y = e.clientY; }
@@ -141,15 +144,12 @@
     }, { passive: true });
     window.addEventListener("pointerleave", function () { pointer.active = false; });
     document.addEventListener("visibilitychange", function () {
+        if (REDUCED) return;
         if (document.hidden) stop(); else start();
     });
 
+    // With reduced motion, resize() paints one still sky: no loop, no twinkle,
+    // no parallax.
     resize();
-    if (REDUCED) {
-        // One static paint — no loop, no twinkle, no parallax.
-        frame(0);
-        stop();
-    } else {
-        start();
-    }
+    if (!REDUCED) start();
 })();
