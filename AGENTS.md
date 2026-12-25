@@ -17,5 +17,8 @@ The public site: static HTML, no build step and no dependencies. Every file at t
 - A notebook's default idle time: infra's `app/settings.py`.
 - The `docker run` command: `StargazerBio/stargazer`, `docs/getting-started.md`.
 
+**Skills**
+- Skills for this repo go in `.agents/skills/<name>/SKILL.md`. It has none yet. Like everything else here, a skill is served publicly.
+
 **Git**
 - Each change gets its own branch cut from an up-to-date `origin/main`, in a worktree under `.claude/worktrees/`, and a PR. Never commit to `main` or merge a PR: the user does.
